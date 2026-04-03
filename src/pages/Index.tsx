@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { BookOpen, GraduationCap, BookMarked, HelpCircle, Users, Search, ArrowLeft, Star, TrendingUp } from 'lucide-react';
-import { MOCK_BOOKS, MOCK_LESSONS, MOCK_ANNOUNCEMENTS } from '@/constants/mockData';
+import { BookOpen, GraduationCap, BookMarked, HelpCircle, Users, Search, ArrowLeft, Star, TrendingUp, Settings } from 'lucide-react';
+import { useAdminStore } from '@/store/adminStore';
 import BookCard from '@/components/features/BookCard';
 import LessonCard from '@/components/features/LessonCard';
 import AnnouncementCard from '@/components/features/AnnouncementCard';
@@ -23,6 +23,39 @@ const STATS = [
 ];
 
 export default function Index() {
+  const { books, lessons, news } = useAdminStore();
+
+  // تحويل البيانات من المخزن إلى صيغة متوافقة مع المكونات
+  const booksForDisplay = books.map(book => ({
+    id: book.id,
+    title: book.title,
+    author: book.author,
+    category: book.category,
+    pages: book.pages,
+    year: book.year,
+    description: book.description,
+  }));
+
+  const lessonsForDisplay = lessons.map(lesson => ({
+    id: lesson.id,
+    title: lesson.title,
+    instructor: lesson.instructor,
+    category: lesson.category,
+    duration: lesson.duration,
+    date: lesson.date,
+    views: lesson.views,
+    type: lesson.type,
+    description: lesson.description,
+  }));
+
+  const newsForDisplay = news.map(newsItem => ({
+    id: newsItem.id,
+    title: newsItem.title,
+    content: newsItem.content,
+    date: newsItem.date,
+    category: newsItem.category,
+  }));
+
   return (
     <div>
       {/* ─── Hero ─── */}
@@ -61,6 +94,13 @@ export default function Index() {
                 className="bg-white/15 border border-white/30 text-white font-bold px-8 py-3.5 rounded-xl hover:bg-white/25 transition-all text-base backdrop-blur-sm"
               >
                 ابدأ التعلم
+              </Link>
+              <Link
+                to="/admin/login"
+                className="bg-white/10 border border-white/20 text-white font-bold px-8 py-3.5 rounded-xl hover:bg-white/15 transition-all text-base backdrop-blur-sm flex items-center gap-2"
+              >
+                <Settings size={18} />
+                لوحة التحكم
               </Link>
             </div>
           </div>
@@ -121,10 +161,15 @@ export default function Index() {
             </Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {MOCK_BOOKS.slice(0, 4).map(book => (
+            {booksForDisplay.slice(0, 4).map(book => (
               <BookCard key={book.id} book={book} />
             ))}
           </div>
+          {booksForDisplay.length === 0 && (
+            <div className="text-center py-8 text-muted-foreground">
+              لا توجد كتب حالياً
+            </div>
+          )}
         </div>
       </section>
 
@@ -141,10 +186,15 @@ export default function Index() {
             </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {MOCK_LESSONS.slice(0, 3).map(lesson => (
+            {lessonsForDisplay.slice(0, 3).map(lesson => (
               <LessonCard key={lesson.id} lesson={lesson} />
             ))}
           </div>
+          {lessonsForDisplay.length === 0 && (
+            <div className="text-center py-8 text-muted-foreground">
+              لا توجد دروس حالياً
+            </div>
+          )}
         </div>
       </section>
 
@@ -161,10 +211,15 @@ export default function Index() {
             </div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {MOCK_ANNOUNCEMENTS.map(a => (
+            {newsForDisplay.map(a => (
               <AnnouncementCard key={a.id} announcement={a} />
             ))}
           </div>
+          {newsForDisplay.length === 0 && (
+            <div className="text-center py-8 text-muted-foreground">
+              لا توجد أخبار حالياً
+            </div>
+          )}
         </div>
       </section>
 

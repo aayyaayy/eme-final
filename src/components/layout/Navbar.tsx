@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { BookOpen, GraduationCap, Search, BookMarked, HelpCircle, Newspaper, User, LogOut, Menu, X, Bell, FileText } from 'lucide-react';
+import { BookOpen, GraduationCap, Search, BookMarked, HelpCircle, Newspaper, User, LogOut, Menu, X, Bell, FileText, Settings } from 'lucide-react';
 import { getUser, logout } from '@/lib/auth';
 import logoEmblem from '@/assets/logo-emblem.png';
 
@@ -68,6 +68,13 @@ export default function Navbar() {
 
             {user ? (
               <>
+                <Link
+                  to="/admin/login"
+                  className="p-2 rounded-lg text-primary-foreground/70 hover:text-gold hover:bg-white/10 transition-all"
+                  title="لوحة التحكم"
+                >
+                  <Settings size={20} />
+                </Link>
                 <button className="p-2 rounded-lg text-primary-foreground/70 hover:text-gold hover:bg-white/10 transition-all relative">
                   <Bell size={20} />
                   <span className="absolute top-1 right-1 w-2 h-2 bg-gold rounded-full"></span>
